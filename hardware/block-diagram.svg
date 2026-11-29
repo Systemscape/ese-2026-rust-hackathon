@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Blockschaltbild ESE Rust Devboard</title>
+  <desc id="desc">Haupt-MCU RP2354B mit allen angeschlossenen Komponenten und GPIO-Zuordnung.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#606c71"/>
+    </marker>
+    <style>
+      text { font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #3b4549; }
+      .ext  { fill: #dce3e8; stroke: #8a979d; stroke-width: 1.2; }
+      .int  { fill: #fff; stroke: #8a979d; stroke-width: 1.2; }
+      .mcu  { fill: #f3f6fa; stroke: #606c71; stroke-width: 1.5; }
+      .bt   { font-size: 12.5px; font-weight: 600; text-anchor: middle; }
+      .bs   { font-size: 11px; fill: #606c71; text-anchor: middle; }
+      .ln   { stroke: #606c71; stroke-width: 1.4; fill: none; }
+      .sig  { font-size: 11.5px; text-anchor: middle; }
+      .badge circle { fill: #159957; }
+      .badge text { font-size: 10.5px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- ================= Haupt-MCU ================= -->
+  <rect x="500" y="24" width="100" height="546" class="mcu"/>
+  <text x="550" y="50" class="bt" font-size="14">RP2354B</text>
+  <text x="550" y="66" class="bs">Haupt-MCU</text>
+
+  <!-- ================= linke Seite ================= -->
+  <!-- Taster USER1 -->
+  <line x1="170" y1="62" x2="500" y2="62" class="ln" marker-end="url(#a)"/>
+  <text x="335" y="56" class="sig">GPIO8</text>
+  <rect x="20" y="40" width="150" height="44" class="ext"/>
+  <text x="95" y="67" class="bt">Taster USER1</text>
+  <g class="badge"><circle cx="20" cy="40" r="9"/><text x="20" y="44">1</text></g>
+
+  <!-- Taster USER2 -->
+  <line x1="170" y1="122" x2="500" y2="122" class="ln" marker-end="url(#a)"/>
+  <text x="335" y="116" class="sig">GPIO9</text>
+  <rect x="20" y="100" width="150" height="44" class="ext"/>
+  <text x="95" y="127" class="bt">Taster USER2</text>
+  <g class="badge"><circle cx="20" cy="100" r="9"/><text x="20" y="104">2</text></g>
+
+  <!-- Taster BOOTSEL -->
+  <line x1="170" y1="182" x2="500" y2="182" class="ln" marker-end="url(#a)"/>
+  <text x="335" y="176" class="sig">BOOTSEL</text>
+  <rect x="20" y="160" width="150" height="44" class="ext"/>
+  <text x="95" y="187" class="bt">Taster BOOTSEL</text>
+  <g class="badge"><circle cx="20" cy="160" r="9"/><text x="20" y="164">7</text></g>
+
+  <!-- Taster RESET -->
+  <line x1="170" y1="242" x2="500" y2="242" class="ln" marker-end="url(#a)"/>
+  <text x="335" y="236" class="sig">RUN</text>
+  <rect x="20" y="220" width="150" height="44" class="ext"/>
+  <text x="95" y="247" class="bt">Taster RESET</text>
+  <g class="badge"><circle cx="20" cy="220" r="9"/><text x="20" y="224">11</text></g>
+
+  <!-- DBG USB + Debug-Probe -->
+  <line x1="170" y1="355" x2="210" y2="355" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="190" y="349" class="sig" font-size="10.5">USB</text>
+  <rect x="20" y="300" width="150" height="110" class="ext"/>
+  <text x="95" y="351" class="bt">USB-C</text>
+  <text x="95" y="368" class="bt">„DBG USB“</text>
+  <g class="badge"><circle cx="20" cy="300" r="9"/><text x="20" y="304">9</text></g>
+
+  <rect x="210" y="300" width="120" height="110" class="int"/>
+  <text x="270" y="351" class="bt">Debug-Probe</text>
+  <text x="270" y="367" class="bs">(RP2354B)</text>
+
+  <line x1="330" y1="322" x2="500" y2="322" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="415" y="316" class="sig">SWD (SWCLK, SWDIO, RUN)</text>
+  <line x1="500" y1="355" x2="330" y2="355" class="ln" marker-end="url(#a)"/>
+  <text x="415" y="349" class="sig">GPIO0 · UART0 TX</text>
+  <line x1="330" y1="388" x2="500" y2="388" class="ln" marker-end="url(#a)"/>
+  <text x="415" y="382" class="sig">GPIO1 · UART0 RX</text>
+
+  <!-- USER USB + TUSB320 -->
+  <line x1="170" y1="470" x2="500" y2="470" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="335" y="464" class="sig">USB (D+ / D−)</text>
+  <line x1="170" y1="527" x2="210" y2="527" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="190" y="521" class="sig" font-size="10.5">CC</text>
+  <rect x="20" y="450" width="150" height="110" class="ext"/>
+  <text x="95" y="501" class="bt">USB-C</text>
+  <text x="95" y="518" class="bt">„USER USB“</text>
+  <g class="badge"><circle cx="20" cy="450" r="9"/><text x="20" y="454">8</text></g>
+
+  <rect x="210" y="494" width="120" height="66" class="int"/>
+  <text x="270" y="523" class="bt">USB-C-Controller</text>
+  <text x="270" y="539" class="bs">TUSB320</text>
+  <line x1="330" y1="527" x2="500" y2="527" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="415" y="521" class="sig">I²C0 (Adr. 0x60)</text>
+
+  <!-- ================= rechte Seite ================= -->
+  <!-- RGB-LED -->
+  <line x1="600" y1="62" x2="820" y2="62" class="ln" marker-end="url(#a)"/>
+  <text x="710" y="56" class="sig">GPIO21 / 22 / 23 (R / G / B)</text>
+  <rect x="820" y="40" width="160" height="44" class="ext"/>
+  <text x="900" y="67" class="bt">RGB-LED</text>
+  <g class="badge"><circle cx="980" cy="40" r="9"/><text x="980" y="44">3</text></g>
+
+  <!-- LED-Leiste -->
+  <line x1="600" y1="122" x2="820" y2="122" class="ln" marker-end="url(#a)"/>
+  <text x="710" y="116" class="sig">GPIO20 … GPIO11 (10×)</text>
+  <rect x="820" y="100" width="160" height="44" class="ext"/>
+  <text x="900" y="127" class="bt">LED-Leiste</text>
+  <g class="badge"><circle cx="980" cy="100" r="9"/><text x="980" y="104">4</text></g>
+
+  <!-- BME690 -->
+  <line x1="600" y1="182" x2="820" y2="182" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="710" y="176" class="sig">I²C0 · SDA GPIO4, SCL GPIO5</text>
+  <rect x="820" y="160" width="160" height="44" class="ext"/>
+  <text x="900" y="179" class="bt">Gassensor BME690</text>
+  <text x="900" y="195" class="bs">Adr. 0x77</text>
+  <g class="badge"><circle cx="980" cy="160" r="9"/><text x="980" y="164">6</text></g>
+
+  <!-- OLED -->
+  <line x1="600" y1="242" x2="820" y2="242" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="710" y="236" class="sig">I²C1 · SDA GPIO26, SCL GPIO27</text>
+  <rect x="820" y="220" width="160" height="44" class="ext"/>
+  <text x="900" y="239" class="bt">OLED-Display</text>
+  <text x="900" y="255" class="bs">SSD1306</text>
+  <g class="badge"><circle cx="980" cy="220" r="9"/><text x="980" y="224">5</text></g>
+
+  <!-- XIAO-Slot -->
+  <line x1="600" y1="322" x2="820" y2="322" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="710" y="316" class="sig">I²C1 (wie Display)</text>
+  <line x1="600" y1="355" x2="820" y2="355" class="ln" marker-end="url(#a)"/>
+  <text x="710" y="349" class="sig">GPIO40 · UART1 TX</text>
+  <line x1="820" y1="388" x2="600" y2="388" class="ln" marker-end="url(#a)"/>
+  <text x="710" y="382" class="sig">GPIO41 · UART1 RX</text>
+  <rect x="820" y="300" width="160" height="110" class="ext"/>
+  <text x="900" y="351" class="bt">Seeed-XIAO-Slot</text>
+  <text x="900" y="367" class="bs">(unbestückt)</text>
+  <g class="badge"><circle cx="980" cy="300" r="9"/><text x="980" y="304">15</text></g>
+
+  <!-- Erweiterung J102 -->
+  <line x1="600" y1="472" x2="820" y2="472" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="710" y="466" class="sig">GPIO45 / 46 / 47 (ADC)</text>
+  <rect x="820" y="450" width="160" height="44" class="ext"/>
+  <text x="900" y="477" class="bt">Erweiterung J102</text>
+  <g class="badge"><circle cx="980" cy="450" r="9"/><text x="980" y="454">12</text></g>
+
+  <!-- Erweiterung J103 -->
+  <line x1="600" y1="532" x2="820" y2="532" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="710" y="526" class="sig">GPIO42 / 43 / 44 (ADC)</text>
+  <rect x="820" y="510" width="160" height="44" class="ext"/>
+  <text x="900" y="537" class="bt">Erweiterung J103</text>
+  <g class="badge"><circle cx="980" cy="510" r="9"/><text x="980" y="514">13</text></g>
+
+  <!-- ================= Fußzeile ================= -->
+  <g class="badge"><circle cx="29" cy="600" r="9"/><text x="29" y="604">n</text></g>
+  <text x="44" y="604" font-size="11.5" fill="#606c71">Nummer in der Board-Info · Taster: gedrückt = LOW · LEDs: aktiv LOW</text>
+</svg>

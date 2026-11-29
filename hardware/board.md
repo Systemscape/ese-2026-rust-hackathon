@@ -24,6 +24,10 @@
 | 14 | DBG OUT | RUN, SWDIO, SWCLK, GND | Board als RP-Debugger nutzen (vorher Jumper durchtrennen!) |
 | 15 | Steckplatz Seeed XIAO (nicht bestückt) | UART1: TX GPIO40, RX GPIO41; I2C1 | z. B. XIAO ESP32-C6 für WLAN/Bluetooth |
 
+## Blockschaltbild
+
+![Blockschaltbild ESE Rust Devboard](block-diagram.svg)
+
 ## Inbetriebnahme
 1. Debugger firmware flashen: Falls das Board über den `DBG USB` port noch nicht als debug probe erkannt wird, muss die debugger firmware noch geflasht werden:
   - USB Verbindung trennen
